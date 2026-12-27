@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Darts Scorer</title>
+    <meta
+      name="description"
+      content="Mobile-first darts scoring with total and dart-by-dart entry plus checkout hints."
+    />
+    <meta name="theme-color" content="#12251d" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <script defer src="offline.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="scorer-page">
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <main class="app-shell scorer-shell">
+      <section class="scoreboard" id="scoreboard" aria-live="polite"></section>
+
+      <section class="entry" aria-label="Enter score">
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode active" data-mode="total">Total</button>
+          <button class="mode" data-mode="dart">Darts</button>
+          <button class="ghost" id="undoBtn" disabled>Undo</button>
+        </div>
+
+        <div class="turn-display">
+          <div class="turn-value" id="turnValue">0</div>
+          <div class="turn-info">
+            <p class="feedback" id="feedbackText" role="status"></p>
+            <p id="turnMetaText" hidden></p>
+            <ul id="checkoutRoutesList" aria-label="Checkout" aria-live="polite"></ul>
+          </div>
+          <p id="turnRemainingText">Left 0</p>
+        </div>
+
+        <div id="totalEntryPanel">
+          <div class="keypad" id="totalKeypad">
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button aria-label="Clear" data-key="clear" class="muted">C</button>
+            <button data-key="0">0</button>
+            <button aria-label="Backspace" data-key="back" class="muted">⌫</button>
+          </div>
+        </div>
+
+        <div id="dartEntryPanel" hidden>
+          <div class="dart-compose">
+            <div class="multi-buttons" id="multiplierButtons">
+              <button data-mult="1" class="mult active">Single</button>
+              <button data-mult="2" class="mult">Double</button>
+              <button data-mult="3" class="mult">Triple</button>
+            </div>
+
+            <div class="segment-grid" id="segmentGrid">
+              <button data-segment="1">1</button>
+              <button data-segment="2">2</button>
+              <button data-segment="3">3</button>
+              <button data-segment="4">4</button>
+              <button data-segment="5">5</button>
+              <button data-segment="6">6</button>
+              <button data-segment="7">7</button>
+              <button data-segment="8">8</button>
+              <button data-segment="9">9</button>
+              <button data-segment="10">10</button>
+              <button data-segment="11">11</button>
+              <button data-segment="12">12</button>
+              <button data-segment="13">13</button>
+              <button data-segment="14">14</button>
+              <button data-segment="15">15</button>
+              <button data-segment="16">16</button>
+              <button data-segment="17">17</button>
+              <button data-segment="18">18</button>
+              <button data-segment="19">19</button>
+              <button data-segment="20">20</button>
+              <button data-segment="outer">Outer</button>
+              <button data-segment="bull">Bull</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="entry-actions">
+          <button class="primary submit" id="submitTurnBtn">Submit Turn</button>
+          <button class="ghost submit" id="nextLegBtn" hidden>Start Next Leg</button>
+        </div>
+      </section>
+
+      <section class="history" aria-labelledby="history-title">
+        <details class="history-collapsible">
+          <summary id="history-title">Recent Turns
+            <span class="history-preview"><span id="lastPlayer"></span><span id="lastResult"></span></span>
+          </summary>
+          <ul id="historyList"></ul>
+        </details>
+        <div class="history-backdrop" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <script src="checkout-table.js"></script>
+    <script src="scorer.js"></script>
+  </body>
+</html>

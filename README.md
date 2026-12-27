@@ -4,17 +4,25 @@
 
 Mobile-first darts scoring you can host as plain static files.
 
+## Install on a phone
+
+1. Open the hosted setup page over HTTPS while online. Wait for **Ready for offline play**.
+2. On Android, use Chrome’s menu and select **Add to Home screen** or **Install app**. On iPhone, open Safari’s Share menu, select **Add to Home Screen** and enable **Open as Web App** if offered.
+3. Launch the home screen app once while online and check for **Ready for offline play** there too. Close it, enable airplane mode and reopen it to check the installation before heading out.
+
+Start a match or choose **Resume Current Match** to continue from the last submitted turn. Matches stay in this browser or installed app on this device. Clearing site data removes saved matches and offline files. Opening a downloaded HTML file directly does not install the offline cache.
+
 ## Current features
 
 - Two-page flow:
   - setup page for player names and starting score
-  - game page for scoring and match play
+  - scorer page for scoring and match play
 - Two-player X01 match with legs won tracking
 - Double-out checkout required to win a leg (bull counts as double)
 - Two score entry styles:
-  - total mode (quick totals + keypad)
-  - dart mode (single/double/triple selector + numeric dart input)
-- Checkout guide with up to three valid 3-dart routes for the active score
+  - total mode (large numeric keypad)
+  - dart mode (single/double/triple selector and segment buttons)
+- Compact checkout hint when a suggested route exists for the remaining score
 - Bust rules applied (including leaving 1)
 - Undo last turn
 - Start next leg while keeping match wins
@@ -25,10 +33,10 @@ Mobile-first darts scoring you can host as plain static files.
 ## Files
 
 - index.html (setup page)
-- game.html (scoring page)
+- scorer.html (scoring page)
 - styles.css
 - setup.js
-- game.js
+- scorer.js
 
 ## Run locally
 
@@ -79,6 +87,8 @@ Triggers:
 
 ## Host on your server
 
-Upload all files in this directory to any static web root.
+Serve all HTML files (including the legacy bookmark redirect), the stylesheet, all top-level JavaScript files, the web manifest and both PNG icons together in one directory over HTTPS. Subdirectories work too. Localhost is sufficient for development.
+
+Before publishing changes to cached files, bump the cache version in `sw.js` and update its file list if needed. The browser downloads the new cache on an online visit. Close all scorer windows and reopen to use the update. Saved matches use the same local storage key across updates.
 
 No build step and no backend required.

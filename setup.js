@@ -100,11 +100,11 @@ els.player2Input.addEventListener("input", refreshStarterButtons);
 els.startMatchBtn.addEventListener("click", () => {
   const state = buildInitialState();
   writeState(state);
-  window.location.href = "game.html";
+  window.location.href = "scorer.html";
 });
 
 els.resumeMatchBtn.addEventListener("click", () => {
-  window.location.href = "game.html";
+  window.location.href = "scorer.html";
 });
 
 bootstrapResume();
